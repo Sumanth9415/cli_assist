@@ -1,0 +1,46 @@
+import sys
+from .intent_parser import detect_intent
+from .command_mapper import map_command
+from .executor import execute
+from .safety import is_safe
+
+def main():
+    if len(sys.argv) > 1:
+        user_input = " ".join(sys.argv[1:])
+    else:
+        try:
+            user_input = input("AI-CLI> ")
+        except EOFError:
+            return
+
+    intent = detect_intent(user_input)
+    command = map_command(intent, user_input)
+
+    if not command:
+        print("❌ Could not understand the command")
+        return
+
+    if command == "HELP_MESSAGE":
+        print("🤖 AI CLI Help:")
+        print("  - create folder <name>: Create a new folder")
+        print("  - show files: List files in current directory")
+        print("  - where am i: Show current working directory")
+        print("  - delete <name>: Delete a file")
+        return
+
+    if not is_safe(command):
+        print("🚨 Unsafe command blocked")
+        return
+
+    # Delete confirmation
+    if command.strip().startswith("del ") or command.strip().startswith("rm "):
+        response = input(f"⚠️  Are you sure you want to execute '{command}'? (y/n): ")
+        if response.lower() != 'y':
+            print("🚫 Operation cancelled")
+            return
+
+    print(f"🤖 Executing: {command}")
+    print(execute(command))
+
+if __name__ == "__main__":
+    main()

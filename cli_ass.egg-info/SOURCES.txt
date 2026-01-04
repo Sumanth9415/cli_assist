@@ -1,0 +1,7 @@
+README.md
+setup.py
+cli_ass.egg-info/PKG-INFO
+cli_ass.egg-info/SOURCES.txt
+cli_ass.egg-info/dependency_links.txt
+cli_ass.egg-info/entry_points.txt
+cli_ass.egg-info/top_level.txt
